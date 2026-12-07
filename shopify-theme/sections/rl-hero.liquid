@@ -1,0 +1,42 @@
+{{ 'rl-base.css' | asset_url | stylesheet_tag }}
+<section class="rl-hero" style="--rl-accent: {{ section.settings.accent }}; --rl-overlay: {{ section.settings.overlay | divided_by: 100.0 }};">
+  <div class="rl-hero__media" aria-hidden="true">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 2400 | image_tag: class: 'rl-hero__img', loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '800, 1200, 1600, 2000, 2400', alt: '' }}
+    {%- endif -%}
+  </div>
+  <div class="rl-wrap rl-hero__inner">
+    <h1 class="rl-hero__heading">{{ section.settings.heading }}</h1>
+    {%- if section.settings.text != blank -%}
+      <p class="rl-hero__text">{{ section.settings.text }}</p>
+    {%- endif -%}
+    <div class="rl-hero__actions">
+      {%- if section.settings.button_label != blank -%}
+        <a class="rl-btn rl-btn--accent" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label }}</a>
+      {%- endif -%}
+      {%- if section.settings.button2_label != blank -%}
+        <a class="rl-btn rl-btn--ghost" href="{{ section.settings.button2_link | default: routes.all_products_collection_url }}">{{ section.settings.button2_label }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+
+{% schema %}
+{
+  "name": "Red Line hero",
+  "tag": "div",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Background photo" },
+    { "type": "range", "id": "overlay", "label": "Photo darkening", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 35 },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "For people who never leave it stock." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Exhausts, lights, guards and upgrades for Indian bikes and cars, shot on real vehicles and checked for fit before they ship." },
+    { "type": "text", "id": "button_label", "label": "First button label", "default": "Find parts for my ride" },
+    { "type": "url", "id": "button_link", "label": "First button link" },
+    { "type": "text", "id": "button2_label", "label": "Second button label", "default": "Watch the builds" },
+    { "type": "url", "id": "button2_link", "label": "Second button link" },
+    { "type": "color", "id": "accent", "label": "Accent colour", "default": "#C8102E" }
+  ],
+  "presets": [{ "name": "Red Line hero" }]
+}
+{% endschema %}

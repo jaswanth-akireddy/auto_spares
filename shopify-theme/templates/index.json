@@ -1,0 +1,352 @@
+{
+  "sections": {
+    "product_list_fa6P9H": {
+      "type": "product-list",
+      "blocks": {
+        "static-header": {
+          "type": "_product-list-content",
+          "name": "t:names.header",
+          "static": true,
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "flex-end",
+            "align_baseline": true,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_list_text_YFtzcL": {
+              "type": "_product-list-text",
+              "name": "t:names.collection_title",
+              "settings": {
+                "text": "<h2>Fresh off the bench</h2>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h2",
+                "font": "var(--font-heading--family)",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_list_button_MWeP9V": {
+              "type": "_product-list-button",
+              "name": "t:names.product_list_button",
+              "settings": {
+                "label": "View all",
+                "open_in_new_tab": false,
+                "style_class": "link",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_list_text_YFtzcL",
+            "product_list_button_MWeP9V"
+          ]
+        },
+        "static-product-card": {
+          "type": "_product-card",
+          "name": "t:names.product_card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 4,
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_card_gallery_677WP3": {
+              "type": "_product-card-gallery",
+              "name": "t:names.product_card_media",
+              "settings": {
+                "image_ratio": "square",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_title_YXxMTj": {
+              "type": "product-title",
+              "name": "t:names.product_title",
+              "settings": {
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "price_JQzVV4": {
+              "type": "price",
+              "name": "t:names.product_price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "h6",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_card_gallery_677WP3",
+            "product_title_YXxMTj",
+            "price_JQzVV4"
+          ]
+        }
+      },
+      "name": "t:names.product_list",
+      "settings": {
+        "collection": "all",
+        "layout_type": "grid",
+        "carousel_on_mobile": false,
+        "max_products": 8,
+        "columns": 4,
+        "mobile_columns": "2",
+        "mobile_card_size": "60cqw",
+        "columns_gap": 8,
+        "rows_gap": 24,
+        "icons_style": "arrow",
+        "icons_shape": "none",
+        "section_width": "page-width",
+        "horizontal_alignment": "flex-start",
+        "gap": 28,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 72,
+        "padding-block-end": 72
+      }
+    },
+    "rl_hero": {
+      "type": "rl-hero",
+      "settings": {
+        "overlay": 35,
+        "heading": "For people who never leave it stock.",
+        "text": "Downpipes, coilovers, BMC filters, NGK plugs, service kits and body kits for your car, checked for fit before they ship.",
+        "button_label": "Find parts for my car",
+        "button_link": "",
+        "button2_label": "Watch the builds",
+        "button2_link": "",
+        "accent": "#C8102E"
+      }
+    },
+    "rl_ride": {
+      "type": "rl-ride-bar",
+      "settings": {
+        "heading": "Shop by your car",
+        "note": "Not sure a part fits? Send your model and year on WhatsApp and we will check before you order.",
+        "accent": "#C8102E"
+      },
+      "blocks": {
+        "r1": {
+          "type": "ride",
+          "settings": {
+            "label": "Volkswagen",
+            "sub": "Polo, Virtus, Taigun",
+            "link": ""
+          }
+        },
+        "r2": {
+          "type": "ride",
+          "settings": {
+            "label": "Skoda",
+            "sub": "Slavia, Kushaq, Octavia",
+            "link": ""
+          }
+        },
+        "r3": {
+          "type": "ride",
+          "settings": {
+            "label": "Hyundai & Kia",
+            "sub": "i20 N Line, Verna, Seltos",
+            "link": ""
+          }
+        },
+        "r4": {
+          "type": "ride",
+          "settings": {
+            "label": "All cars",
+            "sub": "Universal-fit parts",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    },
+    "rl_build": {
+      "type": "rl-build-rows",
+      "settings": {
+        "heading": "What are you building?",
+        "text": "Pick the job. Every part lists the exact cars and engines it fits.",
+        "accent": "#C8102E"
+      },
+      "blocks": {
+        "c1": {
+          "type": "row",
+          "settings": {
+            "title": "Spark plugs",
+            "note": "NGK, standard and iridium",
+            "link": ""
+          }
+        },
+        "c2": {
+          "type": "row",
+          "settings": {
+            "title": "Downpipes",
+            "note": "For turbo petrol cars",
+            "link": ""
+          }
+        },
+        "c3": {
+          "type": "row",
+          "settings": {
+            "title": "Coilovers",
+            "note": "Height and damping adjustable",
+            "link": ""
+          }
+        },
+        "c4": {
+          "type": "row",
+          "settings": {
+            "title": "Air filters",
+            "note": "BMC panel filters and intakes",
+            "link": ""
+          }
+        },
+        "c5": {
+          "type": "row",
+          "settings": {
+            "title": "Service kits",
+            "note": "Standard and performance",
+            "link": ""
+          }
+        },
+        "c6": {
+          "type": "row",
+          "settings": {
+            "title": "Body kits",
+            "note": "Lips, skirts, diffusers",
+            "link": ""
+          }
+        },
+        "c7": {
+          "type": "row",
+          "settings": {
+            "title": "OEM parts",
+            "note": "Volkswagen and more",
+            "link": ""
+          }
+        },
+        "c8": {
+          "type": "row",
+          "settings": {
+            "title": "Lights and accessories",
+            "note": "Projectors and more",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8"
+      ]
+    },
+    "rl_fitted": {
+      "type": "rl-fitted",
+      "settings": {
+        "heading": "Every part, fitted on camera.",
+        "text": "Before a part goes live, we fit it on a real car and film it. You see how it looks, how it sounds and how long it takes to fit.",
+        "button_label": "Follow @redlineautomotives",
+        "button_link": "",
+        "accent": "#C8102E"
+      }
+    }
+  },
+  "order": [
+    "rl_hero",
+    "rl_ride",
+    "rl_build",
+    "product_list_fa6P9H",
+    "rl_fitted"
+  ]
+}

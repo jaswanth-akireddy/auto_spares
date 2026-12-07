@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Garage culture homepage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2EEE6}
+a{color:#1F1F1F;text-decoration:none}a:hover{color:#C8102E}
+</style>
+</helmet>
+<div style="background: #F2EEE6; color: #1F1F1F; font-family: 'Work Sans', sans-serif; font-size: 16px">
+
+<div style="background: #1F1F1F; color: #F2EEE6; text-align: center; padding: 10px 24px; font-size: 14px">Not sure it fits? Send us your vehicle on WhatsApp: [YOUR NUMBER]</div>
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 56px">
+<a href="#" style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 32px; text-transform: uppercase; letter-spacing: 1px">Red Line <span style="color: {{accent}}">/</span> Automotives</a>
+<nav style="display: flex; flex-wrap: wrap; gap: 28px; font-weight: 500; font-size: 16px">
+<a href="#">Bikes</a><a href="#">Scooters</a><a href="#">Cars</a><a href="#">SUVs</a><a href="#">Garage journal</a>
+</nav>
+<a href="#" style="border: 2px solid #1F1F1F; padding: 10px 20px; font-weight: 600">Cart (0)</a>
+</header>
+
+<section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; min-height: 680px">
+<div style="padding: 80px 56px; display: flex; flex-direction: column; justify-content: center; gap: 28px">
+<h1 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 120px; line-height: 0.9; text-transform: uppercase">For people who never leave it stock.</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; max-width: 520px; color: #4A4A4A">Exhausts, lights, guards and upgrades for Indian bikes and cars, shot on real vehicles and checked for fit before they ship.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a href="#" style="background: {{accent}}; color: #fff; padding: 18px 30px; font-weight: 600; font-size: 16px">Find parts for my ride</a>
+<a href="#" style="padding: 16px 28px; border: 2px solid #1F1F1F; font-weight: 600; font-size: 16px">Watch the builds</a>
+</div>
+</div>
+<div style="background: #2A2A2A; display: flex; align-items: flex-end; padding: 24px; color: #BDBDBD; font-size: 14px">Photo: oil-stained hands fitting a crash guard on a Himalayan, garage light</div>
+</section>
+
+<section style="background: #1F1F1F; color: #F2EEE6; padding: 40px 56px; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 44px; text-transform: uppercase">Shop by your ride</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<sc-for list="{{types}}" as="t" hint-placeholder-count="4">
+<button style="min-height: 48px; padding: 0 24px; background: {{t.bg}}; color: {{t.fg}}; border: 2px solid #F2EEE6; font: inherit; font-weight: 600; cursor: pointer">{{t.label}}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 14px">Make<select style="height: 50px; padding: 0 12px; font: inherit; border: 0; background: #F2EEE6; color: #1F1F1F"><option>Bajaj</option></select></label>
+<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 14px">Model<select style="height: 50px; padding: 0 12px; font: inherit; border: 0; background: #F2EEE6; color: #1F1F1F"><option>Pulsar NS200</option></select></label>
+<label style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 6px; font-size: 14px">Year<select style="height: 50px; padding: 0 12px; font: inherit; border: 0; background: #F2EEE6; color: #1F1F1F"><option>2023</option></select></label>
+<button style="align-self: flex-end; height: 50px; padding: 0 28px; background: {{accent}}; color: #fff; border: 0; font: inherit; font-weight: 600; cursor: pointer">Show what fits</button>
+</div>
+</section>
+
+<section style="padding: 96px 56px 40px">
+<h2 style="margin: 0 0 24px; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 64px; text-transform: uppercase">What are you building?</h2>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="6">
+<a href="#" style="display: flex; justify-content: space-between; align-items: center; padding: 22px 0; border-top: 2px solid #1F1F1F; font-family: 'Big Shoulders Display', sans-serif; font-weight: 700; font-size: 48px; text-transform: uppercase">{{c.name}}<span style="font-family: 'Work Sans', sans-serif; font-size: 16px; font-weight: 500; color: #4A4A4A; text-transform: none">{{c.note}} →</span></a>
+</sc-for>
+</div>
+</section>
+
+<section style="padding: 56px">
+<h2 style="margin: 0 0 28px; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 64px; text-transform: uppercase">Fresh off the bench</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+<sc-for list="{{products}}" as="p" hint-placeholder-count="4">
+<a href="#" style="display: flex; flex-direction: column; gap: 10px; background: #FFFFFF; padding: 14px">
+<div style="height: 280px; background: #D9D3C7; display: flex; align-items: center; justify-content: center; color: #5A5A5A; font-size: 13px">Product photo on the vehicle</div>
+<span style="font-size: 13px; font-weight: 600; color: {{accent}}">{{p.fits}}</span>
+<span style="font-size: 17px; font-weight: 600">{{p.name}}</span>
+<span style="font-size: 19px; font-weight: 600">₹[PRICE]</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; padding: 64px 56px; align-items: center">
+<div style="height: 460px; background: #2A2A2A; display: flex; align-items: flex-end; padding: 20px; color: #BDBDBD; font-size: 14px">Reel cover: a full exhaust swap, start to first start</div>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 64px; line-height: 0.95; text-transform: uppercase">Every part, fitted on camera.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A4A4A">Before a part goes live, we fit it on a real vehicle and film it. You see how it looks, how it sounds and how long it takes.</p>
+<a href="#" style="align-self: flex-start; background: #1F1F1F; color: #F2EEE6; padding: 16px 28px; font-weight: 600">Follow @redlineautomotives</a>
+</div>
+</section>
+
+<footer style="background: #1F1F1F; color: #CFCAC0; padding: 56px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; font-size: 15px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 28px; text-transform: uppercase; color: #F2EEE6">Red Line <span style="color: {{accent}}">/</span> Automotives</span><span>[Business address] · GSTIN [YOUR GSTIN]</span><span>Cash on delivery · Delivery across India</span></div>
+<nav style="display: flex; gap: 28px; flex-wrap: wrap"><a href="#" style="color: #F2EEE6">Shipping</a><a href="#" style="color: #F2EEE6">Returns</a><a href="#" style="color: #F2EEE6">Contact</a><a href="#" style="color: #F2EEE6">Privacy</a><a href="#" style="color: #F2EEE6">Terms</a></nav>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#C8102E","options":["#C8102E","#E10600","#B3261E"]},"$preview":{"width":1440,"height":3200}}'>
+class Component extends DCLogic {
+renderVals() {
+const accent = this.props.accent ?? '#C8102E';
+const picked = this.state?.type ?? 'Bikes';
+return {
+accent,
+types: ['Bikes', 'Scooters', 'Cars', 'SUVs'].map((label) => ({
+label,
+bg: label === picked ? '#F2EEE6' : 'transparent',
+fg: label === picked ? '#1F1F1F' : '#F2EEE6'
+})),
+cats: [
+{ name: 'Exhausts', note: 'Sound and weight' },
+{ name: 'Lighting', note: 'Fog lamps, LEDs, projectors' },
+{ name: 'Protection', note: 'Crash guards, frame sliders' },
+{ name: 'Brakes', note: 'Pads, discs, braided lines' },
+{ name: 'Interior', note: 'Seat covers, mats, consoles' },
+{ name: 'Touring', note: 'Racks, saddle stays, mounts' }
+],
+products: [
+{ name: '[Product name]', fits: 'Fits Pulsar NS200' },
+{ name: '[Product name]', fits: 'Fits Himalayan 450' },
+{ name: '[Product name]', fits: 'Fits Creta 2024' },
+{ name: '[Product name]', fits: 'Fits Jupiter 125' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

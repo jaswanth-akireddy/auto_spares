@@ -1,0 +1,3 @@
+/* Appended to the end of Horizon's assets/base.css */
+/* Red Line Automotives: uniform product photos (square, whole part visible on white) */
+.card-gallery img, .card-gallery picture img { object-fit: contain !important; background-color: #FFFFFF; }

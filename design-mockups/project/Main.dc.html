@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Race night homepage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800;1,900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0B0C}
+a{color:#F5F5F5;text-decoration:none}a:hover{color:#FF3B30}
+select{font:inherit}
+</style>
+</helmet>
+<div style="background: #0B0B0C; color: #F5F5F5; font-family: Barlow, sans-serif; font-size: 16px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 56px; border-bottom: 1px solid #222">
+<a href="#" style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 900; font-size: 30px; letter-spacing: 0.5px"><span style="color: {{accent}}">RED LINE</span> AUTOMOTIVES</a>
+<nav style="display: flex; flex-wrap: wrap; gap: 32px; font-weight: 600; font-size: 15px; text-transform: uppercase; letter-spacing: 1px">
+<a href="#">Bikes &amp; scooters</a><a href="#">Cars &amp; SUVs</a><a href="#">Upgrades</a><a href="#">Track order</a>
+</nav>
+<div style="display: flex; gap: 12px">
+<a href="#" aria-label="Search" style="display: flex; width: 44px; height: 44px; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></a>
+<a href="#" aria-label="Cart" style="display: flex; width: 44px; height: 44px; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2 12h12l2-8H6"></path><circle cx="9" cy="20" r="1.5"></circle><circle cx="17" cy="20" r="1.5"></circle></svg></a>
+</div>
+</header>
+
+<section style="position: relative; height: 760px; background: #16161A; display: flex; align-items: flex-end; overflow: hidden">
+<div style="position: absolute; top: 28px; right: 56px; color: #8A8A90; font-size: 14px; border: 1px dashed #3A3A40; padding: 8px 12px">Full-width video: a bike leaning into a corner at night, tail-light streaking</div>
+<div style="position: absolute; left: 0; right: 0; top: 46%; height: 6px; background: {{accent}}"></div>
+<div style="position: relative; padding: 0 56px 72px; max-width: 1100px">
+<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 900; font-size: 148px; line-height: 0.88; text-transform: uppercase; letter-spacing: -1px">Built for<br>the redline.</h1>
+<p style="margin: 24px 0 32px; font-size: 20px; line-height: 1.5; color: #C9C9CE; max-width: 560px">Parts and upgrades for bikes, scooters, cars and SUVs. Every order checked for fit before it ships.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<a href="#" style="background: {{accent}}; color: #fff; padding: 18px 32px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 15px">Shop bike parts</a>
+<a href="#" style="border: 2px solid #F5F5F5; padding: 16px 30px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 15px">Shop car parts</a>
+</div>
+</div>
+</section>
+
+<section style="background: {{accent}}; padding: 28px 56px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px">
+<h2 style="margin: 0 24px 6px 0; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 34px; text-transform: uppercase; color: #fff">Find parts for your ride</h2>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; text-transform: uppercase; color: #fff; flex: 1 1 180px">Make<select style="height: 48px; border: 0; padding: 0 12px; background: #fff; color: #111"><option>Royal Enfield</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; text-transform: uppercase; color: #fff; flex: 1 1 180px">Model<select style="height: 48px; border: 0; padding: 0 12px; background: #fff; color: #111"><option>Classic 350</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; text-transform: uppercase; color: #fff; flex: 1 1 140px">Year<select style="height: 48px; border: 0; padding: 0 12px; background: #fff; color: #111"><option>2024</option></select></label>
+<button style="height: 48px; padding: 0 28px; background: #0B0B0C; color: #fff; border: 0; font: inherit; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; cursor: pointer">Show parts that fit</button>
+</section>
+
+<section style="padding: 96px 56px 48px">
+<h2 style="margin: 0 0 32px; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 900; font-size: 64px; text-transform: uppercase">Pick your upgrade</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="6">
+<a href="#" style="position: relative; height: 260px; background: #1A1A1E; display: flex; align-items: flex-end; padding: 24px; box-sizing: border-box; border-bottom: 4px solid {{accent}}">
+<span style="position: absolute; top: 16px; left: 24px; color: #75757C; font-size: 13px">{{c.photo}}</span>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 40px; text-transform: uppercase">{{c.name}}</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section style="padding: 48px 56px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 32px; gap: 16px; flex-wrap: wrap">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 900; font-size: 64px; text-transform: uppercase">This week's upgrades</h2>
+<a href="#" style="font-weight: 700; text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid {{accent}}; padding-bottom: 4px">See all</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">
+<sc-for list="{{products}}" as="p" hint-placeholder-count="4">
+<a href="#" style="display: flex; flex-direction: column; gap: 10px">
+<div style="height: 300px; background: #1A1A1E; display: flex; align-items: center; justify-content: center; color: #75757C; font-size: 13px">Product photo on a real vehicle</div>
+<span style="font-size: 13px; color: {{accent}}; font-weight: 600; text-transform: uppercase; letter-spacing: 1px">{{p.fits}}</span>
+<span style="font-size: 18px; font-weight: 600">{{p.name}}</span>
+<span style="font-size: 20px; font-weight: 700">₹[PRICE]</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section style="padding: 72px 56px; background: #111114; margin-top: 48px">
+<h2 style="margin: 0 0 8px; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 900; font-size: 64px; text-transform: uppercase">Fitted on real rides</h2>
+<p style="margin: 0 0 32px; color: #C9C9CE; font-size: 18px">Watch every part go on before you buy it. Tap a Reel to shop it.</p>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{reels}}" as="r" hint-placeholder-count="4">
+<div style="aspect-ratio: 9 / 16; background: #1F1F24; display: flex; align-items: flex-end; padding: 16px; box-sizing: border-box; color: #A0A0A6; font-size: 14px">{{r}}</div>
+</sc-for>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 56px; border-top: 1px solid #222; border-bottom: 1px solid #222">
+<sc-for list="{{trust}}" as="t" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="width: 32px; height: 4px; background: {{accent}}"></span><strong style="font-size: 18px">{{t.title}}</strong><span style="color: #A0A0A6; font-size: 15px; line-height: 1.5">{{t.body}}</span></div>
+</sc-for>
+</section>
+
+<footer style="padding: 48px 56px 64px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; color: #A0A0A6; font-size: 15px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 900; font-size: 26px; color: #F5F5F5"><span style="color: {{accent}}">RED LINE</span> AUTOMOTIVES</span><span>[Business address] · GSTIN [YOUR GSTIN]</span><span>WhatsApp [YOUR NUMBER]</span></div>
+<nav style="display: flex; gap: 28px; flex-wrap: wrap"><a href="#">Shipping</a><a href="#">Returns</a><a href="#">Contact</a><a href="#">Privacy</a><a href="#">Terms</a></nav>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#E10600","options":["#E10600","#FF3B30","#C8102E"]},"$preview":{"width":1440,"height":3500}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+accent: this.props.accent ?? '#E10600',
+cats: [
+{ name: 'Exhausts', photo: 'Photo: exhaust on a Classic 350' },
+{ name: 'Lighting', photo: 'Photo: fog lamps on a Thar at night' },
+{ name: 'Brakes', photo: 'Photo: disc and caliper close-up' },
+{ name: 'Protection', photo: 'Photo: crash guard on a Himalayan' },
+{ name: 'Interior', photo: 'Photo: seat covers in a Creta' },
+{ name: 'Performance', photo: 'Photo: air filter in an engine bay' }
+],
+products: [
+{ name: '[Product name]', fits: 'Fits Classic 350' },
+{ name: '[Product name]', fits: 'Fits Pulsar NS200' },
+{ name: '[Product name]', fits: 'Fits Thar 2023+' },
+{ name: '[Product name]', fits: 'Fits Activa 6G' }
+],
+reels: ['Reel: exhaust sound test', 'Reel: LED fitting, 60 seconds', 'Reel: crash guard install', 'Reel: before and after'],
+trust: [
+{ title: 'Fit checked first', body: 'Send your vehicle on WhatsApp and we confirm the part fits before dispatch.' },
+{ title: 'Cash on delivery', body: 'Pay online or on delivery, your choice.' },
+{ title: 'Delivered across India', body: 'Tracked shipping to your pincode.' },
+{ title: 'Clear returns', body: 'The return rule is on every product page.' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

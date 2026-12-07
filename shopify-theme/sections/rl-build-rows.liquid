@@ -1,0 +1,48 @@
+{{ 'rl-base.css' | asset_url | stylesheet_tag }}
+<section class="rl-build" style="--rl-accent: {{ section.settings.accent }};">
+  <div class="rl-wrap rl-build__inner">
+    <div class="rl-build__head">
+      <h2 class="rl-h2">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p class="rl-build__text">{{ section.settings.text }}</p>
+      {%- endif -%}
+    </div>
+    <ul class="rl-build__list" role="list">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          <a class="rl-build__row rl-link" href="{{ block.settings.link | default: routes.all_products_collection_url }}">
+            <span class="rl-build__title">{{ block.settings.title }}</span>
+            <span class="rl-build__note">{{ block.settings.note }}</span>
+            <svg class="rl-build__arrow" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+
+{% schema %}
+{
+  "name": "Category rows",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What are you building?" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Pick the job. Every part lists the exact bikes and cars it fits." },
+    { "type": "color", "id": "accent", "label": "Accent colour", "default": "#C8102E" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Category",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Exhausts" },
+        { "type": "text", "id": "note", "label": "Small line", "default": "Sound and weight" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [{ "name": "Category rows", "blocks": [{ "type": "row" }] }]
+}
+{% endschema %}

@@ -1,0 +1,48 @@
+{{ 'rl-base.css' | asset_url | stylesheet_tag }}
+<section class="rl-ride" style="--rl-accent: {{ section.settings.accent }};">
+  <div class="rl-wrap rl-ride__inner">
+    <div class="rl-ride__head">
+      <h2 class="rl-ride__heading">{{ section.settings.heading }}</h2>
+      {%- if section.settings.note != blank -%}
+        <p class="rl-ride__note">{{ section.settings.note }}</p>
+      {%- endif -%}
+    </div>
+    <ul class="rl-ride__list" role="list">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          <a class="rl-ride__item rl-link" href="{{ block.settings.link | default: routes.all_products_collection_url }}">
+            <span class="rl-ride__label">{{ block.settings.label }}</span>
+            <span class="rl-ride__sub">{{ block.settings.sub }}</span>
+            <svg class="rl-ride__arrow" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+
+{% schema %}
+{
+  "name": "Shop by your ride",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by your ride" },
+    { "type": "textarea", "id": "note", "label": "Note", "default": "Not sure a part fits? Send your vehicle on WhatsApp and we will check before you order." },
+    { "type": "color", "id": "accent", "label": "Accent colour", "default": "#C8102E" }
+  ],
+  "blocks": [
+    {
+      "type": "ride",
+      "name": "Vehicle type",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Bikes" },
+        { "type": "text", "id": "sub", "label": "Small line", "default": "Commuters to tourers" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "Shop by your ride", "blocks": [{ "type": "ride" }] }]
+}
+{% endschema %}
