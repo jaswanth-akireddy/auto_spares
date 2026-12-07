@@ -20,3 +20,8 @@ Online store for car parts and upgrades in India, run on Shopify as a dropshippi
 - Prices match the supplier's listed retail prices (GST inclusive); margin comes from the supplier's dealer discount.
 - Downpipes are listed only with a catalytic converter; decat and catless options were left out.
 - The theme files here are a copy for reference. The live versions are in the Shopify admin under Online Store > Themes.
+
+## Brand
+
+- `brand/logo/`: the final logo (Needle-I) as SVG and PNG, with a guide to which file goes where.
+- `brand/logo-concepts/`: every logo concept from rounds 1 and 2, and the code that draws them.
