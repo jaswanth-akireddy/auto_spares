@@ -1,0 +1,23 @@
+{%- comment -%}
+  Where a fit-check link goes. With a WhatsApp number in Theme settings > Red Line, it opens WhatsApp with the product filled in.
+  Without one, it opens the Fit check page. Accepts: product (optional).
+{%- endcomment -%}
+{%- liquid
+  assign rl_number = settings.rl_whatsapp_number | remove: ' ' | remove: '+' | remove: '-'
+  if rl_number != blank
+    if product
+      assign rl_msg = 'Fit check: ' | append: product.title | append: ' (' | append: shop.url | append: product.url | append: '). My car (model, year, engine): '
+    else
+      assign rl_msg = 'Fit check. My car (model, year, engine): '
+    endif
+    assign rl_msg = rl_msg | url_encode | replace: '+', '%20'
+    echo 'https://wa.me/' | append: rl_number | append: '?text=' | append: rl_msg
+  else
+    assign rl_page = pages['fit-check']
+    if rl_page != blank
+      echo rl_page.url
+    else
+      echo routes.root_url | append: 'pages/fit-check'
+    endif
+  endif
+-%}

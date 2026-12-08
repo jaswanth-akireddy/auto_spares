@@ -1,0 +1,47 @@
+
+/* ===== UX review fixes ===== */
+/* Same side margins as the rest of the theme */
+.rl-wrap { padding-inline: var(--page-margin, 16px); }
+/* Car tiles: no overlap on small phones */
+@media (max-width: 749px) {
+  .rl-ride__label { font-size: 24px; padding-right: 0; }
+  .rl-ride__sub { padding-right: 28px; }
+  .rl-ride__arrow { top: auto; bottom: 16px; }
+}
+#shop-by-car { scroll-margin-top: calc(var(--header-height, 64px) + 8px); }
+.rl-ride__note--link { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+/* Visible focus on dark sections */
+.rl-hero .rl-btn:focus-visible, .rl-ride .rl-link:focus-visible, .rl-ride__note--link:focus-visible { outline: 2px solid #F2EEE6; outline-offset: 3px; }
+/* Tap feedback */
+.rl-link, .rl-btn, .rl-fit { -webkit-tap-highlight-color: transparent; }
+.rl-ride__item:active { background: var(--rl-accent); border-color: var(--rl-accent); color: #fff; }
+.rl-build__row:active { color: var(--rl-accent); }
+/* No bone-to-white flash while product photos load */
+.card-gallery { background: #fff; }
+/* Product page: show the whole part inside the square frame */
+.product-information .product-media-container.media-fit-cover img { object-fit: contain; background: #fff; }
+/* Only Add to cart is red; Buy it now is the dark button */
+.shopify-payment-button__button--unbranded { background: #1F1F1F !important; color: #F2EEE6 !important; border-radius: 0 !important; }
+@media (hover: hover) { .shopify-payment-button__button--unbranded:hover:not([disabled]) { background: #C8102E !important; color: #fff !important; } }
+/* Fit check row on the product page */
+.rl-fit { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 16px; min-height: 56px; padding: 16px 20px; box-sizing: border-box; background: #1F1F1F; color: #F2EEE6; text-decoration: none; }
+.rl-fit__title { grid-column: 1; font-family: var(--font-heading--family); font-size: 22px; line-height: 1.1; }
+.rl-fit__text { grid-column: 1; font-size: 14px; line-height: 1.45; color: #CFC8BA; }
+.rl-fit__arrow { grid-column: 2; grid-row: 1 / span 2; color: #C8102E; }
+.rl-fit:focus-visible { outline: 2px solid #C8102E; outline-offset: 3px; }
+.rl-fit:active { background: #C8102E; }
+.rl-fit:active .rl-fit__arrow, .rl-fit:active .rl-fit__text { color: #fff; }
+@media (hover: hover) {
+  .rl-fit:hover { background: #C8102E; }
+  .rl-fit:hover .rl-fit__arrow, .rl-fit:hover .rl-fit__text { color: #fff; }
+}
+/* Motion, only for people who haven't asked for less of it */
+@media (prefers-reduced-motion: no-preference) {
+  html:focus-within { scroll-behavior: smooth; }
+  .rl-btn, .rl-ride__item, .rl-fit { transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+  .rl-fit__arrow { transition: transform 0.2s ease, color 0.2s ease; }
+  .rl-btn:active, .rl-ride__item:active, .rl-fit:active { transform: translateY(1px) scale(0.98); transition-duration: 0.08s; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .rl-fit:hover .rl-fit__arrow { transform: translateX(4px); }
+}

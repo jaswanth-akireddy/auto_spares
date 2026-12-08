@@ -1,0 +1,25 @@
+{%- liquid
+  assign rl_product = closest.product
+  capture rl_url
+    render 'rl-fit-check-url', product: rl_product
+  endcapture
+  assign rl_url = rl_url | strip
+-%}
+<a class="rl-fit" href="{{ rl_url }}"{% if settings.rl_whatsapp_number != blank %} target="_blank" rel="noopener"{% endif %} {{ block.shopify_attributes }}>
+  <span class="rl-fit__title">{{ block.settings.title }}</span>
+  {%- if block.settings.text != blank -%}
+    <span class="rl-fit__text">{{ block.settings.text }}</span>
+  {%- endif -%}
+  <svg class="rl-fit__arrow" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+</a>
+
+{% schema %}
+{
+  "name": "Fit check",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Will it fit your car?" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Ask us before you order. We check the part against your model, year and engine." }
+  ],
+  "presets": [{ "name": "Fit check" }]
+}
+{% endschema %}

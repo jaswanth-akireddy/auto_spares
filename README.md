@@ -25,3 +25,7 @@ Online store for car parts and upgrades in India, run on Shopify as a dropshippi
 
 - `brand/logo/`: the final logo (Needle-I) as SVG and PNG, with a guide to which file goes where.
 - `brand/logo-concepts/`: every logo concept from rounds 1 and 2, and the code that draws them.
+
+## UX review
+
+- `docs/ux-review.md`: the senior UI/UX review of the store, what was fixed, and what still needs the owner.
