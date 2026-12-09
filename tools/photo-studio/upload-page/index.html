@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Line photo studio</title>
+<meta name="claude:search" content="A private control page for a car-parts store that connects to the store's Shopify admin and uploads cleaned, logo-free product photos. The owner taps Upload and allows Shopify access; the page then replaces each product's photos and shows progress product by product. Dark charcoal page with a red rev-limiter line, like a workshop job card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: workshop job card, calm and exact
+   IDEA: a tachometer whose red line marks the job's progress
+   PICTURE: a big arc gauge filling as photos upload
+   COLOUR and TYPE: charcoal ground, white ink, limiter red; Barlow Condensed + Barlow
+   LAYOUT: title, gauge, one action, then the log */
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#121214);--card:light-dark(#ffffff,#1b1b1f);--ink:light-dark(#141416,#f2f2f0);--mute:light-dark(#5d5d64,#a3a3ab);--line:light-dark(#dcdcd8,#2c2c33);--red:#e3171e;--ok:light-dark(#1d7a46,#5fd18f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:980px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.top h1{font-size:clamp(34px,5vw,52px)}
+.top p{color:var(--mute);margin:12px 0 0;max-width:46ch}
+.gauge{position:relative;aspect-ratio:2/1.25;width:100%}
+.gauge svg{position:absolute;inset:0;width:100%;height:100%}
+.read{position:absolute;left:0;right:0;bottom:6%;text-align:center}
+.read b{display:block;font:700 clamp(40px,7vw,64px)/1 "Barlow Condensed",sans-serif}
+.read span{color:var(--mute);font-size:14px}
+@media(max-width:640px){.top{grid-template-columns:1fr}}
+</style>
+<section class="band top">
+  <div>
+    <h1>Red Line photo studio</h1>
+    <p id="lede">Cleaned, logo-free product photos go from here straight into your Shopify store. Tap Upload, choose Allow when Shopify access is asked for, and keep this page open until the gauge reads 100%. Wi-Fi is best.</p>
+  </div>
+  <div class="gauge" aria-label="Upload progress">
+    <svg viewBox="0 0 200 125" role="img" aria-hidden="true">
+      <path d="M20 110 A80 80 0 0 1 180 110" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round"/>
+      <path d="M163 62 A80 80 0 0 1 180 110" fill="none" stroke="var(--red)" stroke-width="14" stroke-linecap="butt" opacity=".9"/>
+      <path id="arc" d="M20 110 A80 80 0 0 1 180 110" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+    </svg>
+    <div class="read"><b id="pct">0%</b><span id="sub">Not started</span></div>
+  </div>
+</section>
+<style>
+.steps{display:grid;gap:14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.step h2{font-size:24px}
+.step p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.state{font-weight:600}
+.state.ok{color:var(--ok)}.state.bad{color:var(--red)}
+button{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:var(--red);color:#fff;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:560px){.step{grid-template-columns:1fr}}
+</style>
+<section class="band steps">
+  <div class="step">
+    <div><h2>Upload cleaned photos</h2><p id="s2">Loading the photo list…</p></div>
+    <button id="run" type="button" disabled>Upload</button>
+  </div>
+  <div class="step">
+    <div><h2>Connection check</h2><p id="s1">Optional. Confirms this page can reach your Shopify store. It only touches product photos.</p></div>
+    <button id="connect" type="button">Check</button>
+  </div>
+</section>
+<style>
+.log{font-size:14px;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;max-height:320px;overflow:auto;margin:0}
+.log li{list-style:none;padding:3px 0;border-bottom:1px solid var(--line)}
+.log li:last-child{border:0}
+</style>
+<section class="band"><ul class="log" id="log"><li>Ready.</li></ul></section>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const log = msg => { const li = document.createElement('li'); li.textContent = new Date().toLocaleTimeString() + '  ' + msg; $('log').prepend(li); };
+  const setGauge = (done, total, label) => {
+    const p = total ? Math.round(done * 100 / total) : 0;
+    $('arc').setAttribute('stroke-dasharray', p + ' 100');
+    $('pct').textContent = p + '%';
+    $('sub').textContent = label;
+  };
+  const parse = res => {
+    let p = res && res.payload;
+    if (typeof p === 'string') { const i = p.indexOf('{"data"'); if (i >= 0) { const j = p.lastIndexOf('}'); try { p = JSON.parse(p.slice(i, j + 1)); } catch (e) {} } }
+    return p;
+  };
+  let mcp = null;
+  const ready = (async () => { try { mcp = await claude.use('mcp'); } catch (e) { mcp = null; } return mcp; })();
+  const explain = e => {
+    const c = e && e.code;
+    if (c === 'server_not_connected') return 'Shopify is not connected to your Claude account. Add it in Settings, Connectors.';
+    if (c === 'needs_reauth') return 'Your Shopify connection needs to be reconnected in Settings, Connectors.';
+    if (c === 'not_in_manifest' || c === 'approval_required' || c === 'consent_required') return 'Shopify access was not allowed. Tap Connect again and choose Allow.';
+    if (c === 'blocked_by_policy') return 'This Shopify action is unavailable here.';
+    return (c ? c + ': ' : '') + ((e && e.message) || 'Something went wrong.');
+  };
+  const gql = async (query, variables) => {
+    const tool = /^\s*mutation/.test(query) ? 'graphql_mutation' : 'graphql_query';
+    let last;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const r = await mcp.callTool('Shopify', tool, variables ? { query, variables } : { query });
+        const d = parse(r);
+        if (!d || typeof d !== 'object' || !d.data) throw { code: 'bad_payload', message: String((r && r.payload) || '').slice(0, 200) };
+        return d.data;
+      } catch (e) {
+        last = e;
+        if (tool === 'graphql_query' && e && e.retryable) { await new Promise(z => setTimeout(z, 1500 + Math.random() * 1500)); continue; }
+        throw e;
+      }
+    }
+    throw last;
+  };
+  const DONE_KEY = 'rl-done-v1';
+  const doneSet = () => { try { return new Set(JSON.parse(localStorage.getItem(DONE_KEY) || '[]')); } catch (e) { return new Set(); } };
+  const markDone = (pid) => { try { const d = doneSet(); d.add(String(pid)); localStorage.setItem(DONE_KEY, JSON.stringify([...d])); } catch (e) {} };
+  let manifest = null;
+  fetch('manifest.json').then(r => r.ok ? r.json() : null).then(m => {
+    manifest = m;
+    if (!m) { $('s2').textContent = 'Waiting for the cleaned photos. Claude adds them here when they are ready.'; return; }
+    const n = m.products.reduce((a, p) => a + p.images.length, 0);
+    $('s2').textContent = m.products.length + ' products, ' + n + ' cleaned photos ready. Tap Upload to replace the store photos.';
+    $('run').disabled = false;
+    setGauge(doneSet().size, m.products.length, doneSet().size ? 'Resumable' : 'Ready');
+  }).catch(() => { $('s2').textContent = 'Waiting for the cleaned photos.'; });
+
+  const Q_PRODUCT = 'query($id: ID!){ product(id: $id){ title handle media(first: 100){ nodes{ id status mediaContentType ... on MediaImage { image { url } } } } } }';
+  const M_STAGE = 'mutation($i:[StagedUploadInput!]!){ stagedUploadsCreate(input:$i){ stagedTargets{ url resourceUrl parameters{ name value } } userErrors{ message } } }';
+  const M_ATTACH_V = 'mutation($pid:ID!,$m:[CreateMediaInput!],$v:[ProductVariantsBulkInput!]!){ productVariantsBulkUpdate(productId:$pid, media:$m, variants:$v, allowPartialUpdates:true){ userErrors{ field message } } }';
+  const M_ATTACH = 'mutation($id:ID!,$m:[CreateMediaInput!]){ productUpdate(product:{id:$id}, media:$m){ userErrors{ field message } } }';
+  const M_DELETE = 'mutation($ids:[ID!]!){ fileDelete(fileIds:$ids){ deletedFileIds userErrors{ field message } } }';
+
+  // The cleaned photos travel in a few large packs; each photo is a byte range inside one pack.
+  const packs = new Map();
+  const loadPack = b => {
+    if (!packs.has(b)) {
+      for (const k of [...packs.keys()]) if (k < b - 1) packs.delete(k);
+      packs.set(b, (async () => {
+        for (let a = 0; a < 4; a++) {
+          try {
+            $('sub').textContent = 'Loading photo pack ' + (b + 1) + (manifest.bundles ? ' of ' + manifest.bundles : '');
+            const r = await fetch(manifest.packs[b]);
+            if (r.ok) return await r.arrayBuffer();
+          } catch (e) {}
+          await new Promise(z => setTimeout(z, 2500 * (a + 1)));
+        }
+        packs.delete(b);
+        throw { message: 'Could not load photo pack ' + (b + 1) + '. Check the connection and tap Upload again.' };
+      })());
+    }
+    return packs.get(b);
+  };
+  const photoBlob = async im => new Blob([(await loadPack(im.z)).slice(im.o, im.o + im.l)], { type: 'image/jpeg' });
+
+  async function doProduct(p) {
+    const pid = 'gid://shopify/Product/' + p.pid;
+    const prod = (await gql(Q_PRODUCT, { id: pid })).product;
+    if (!prod) return 'missing';
+    // Only photos are ever touched: videos or other media on a product are left alone.
+    const imgs = prod.media.nodes.filter(m => m.mediaContentType === 'IMAGE');
+    const url = m => (m.image && m.image.url ? m.image.url.split('?')[0] : '');
+    const isNew = m => /\/redline-[^/]*$/.test(url(m)) || m.status === 'UPLOADED' || m.status === 'PROCESSING';
+    const fresh = imgs.filter(m => isNew(m) && m.status !== 'FAILED');
+    const stale = imgs.filter(m => !fresh.includes(m));
+    if (fresh.length >= p.images.length) {
+      if (stale.length) await gql(M_DELETE, { ids: stale.map(m => m.id) });
+      return 'already';
+    }
+    if (fresh.length) await gql(M_DELETE, { ids: fresh.map(m => m.id) });
+    const inputs = p.images.map((im, k) => ({ resource: 'IMAGE', filename: 'redline-' + prod.handle + '-' + (k + 1) + '.jpg', mimeType: 'image/jpeg', httpMethod: 'POST' }));
+    const st = (await gql(M_STAGE, { i: inputs })).stagedUploadsCreate;
+    if (st.userErrors.length) throw { message: st.userErrors[0].message };
+    const put = async k => {
+      const t = st.stagedTargets[k];
+      const blob = await photoBlob(p.images[k]);
+      const fd = new FormData();
+      let key = '';
+      for (const pr of t.parameters) { fd.append(pr.name, pr.value); if (pr.name === 'key') key = pr.value; }
+      fd.append('file', blob, inputs[k].filename);
+      let r = null;
+      for (let a = 0; a < 3 && !(r && (r.ok || r.status === 201)); a++) {
+        if (a) await new Promise(z => setTimeout(z, 2000 * a));
+        try { r = await fetch(t.url, { method: 'POST', body: fd }); } catch (e) { r = null; }
+      }
+      if (!r || (!r.ok && r.status !== 201)) throw { message: 'Photo upload failed (' + (r ? r.status : 'network') + ')' };
+      return /\/$/.test(t.resourceUrl) && key ? t.resourceUrl + key : t.resourceUrl;
+    };
+    const sources = new Array(p.images.length);
+    for (let k = 0; k < p.images.length; k += 4) {
+      const batch = [];
+      for (let j = k; j < Math.min(k + 4, p.images.length); j++) batch.push(put(j).then(s => { sources[j] = s; }));
+      await Promise.all(batch);
+    }
+    const media = sources.map((src, k) => ({ originalSource: src, alt: prod.title + (p.images.length > 1 ? ' – photo ' + (k + 1) : ''), mediaContentType: 'IMAGE' }));
+    const seen = new Set(), variants = [];
+    p.images.forEach((im, k) => (im.vids || []).forEach(v => { if (!seen.has(v)) { seen.add(v); variants.push({ id: 'gid://shopify/ProductVariant/' + v, mediaSrc: [sources[k]] }); } }));
+    const res = variants.length ? (await gql(M_ATTACH_V, { pid, m: media, v: variants })).productVariantsBulkUpdate
+                                : (await gql(M_ATTACH, { id: pid, m: media })).productUpdate;
+    if (res.userErrors && res.userErrors.length) throw { message: res.userErrors.map(e => e.message).join('; ') };
+    if (stale.length) {
+      const del = (await gql(M_DELETE, { ids: stale.map(m => m.id) })).fileDelete;
+      if (del.userErrors && del.userErrors.length) log('Old photos not all removed for ' + prod.title + ': ' + del.userErrors[0].message);
+    }
+    return 'ok';
+  }
+
+  let running = false;
+  $('run').addEventListener('click', async () => {
+    if (running || !manifest) return;
+    running = true; $('run').disabled = true;
+    const m = await ready;
+    if (!m) { $('s2').textContent = 'Open this page in the Claude app or on claude.ai to upload.'; running = false; $('run').disabled = false; return; }
+    let lock = null;
+    const keepAwake = async () => { try { if ('wakeLock' in navigator && document.visibilityState === 'visible') lock = await navigator.wakeLock.request('screen'); } catch (e) {} };
+    const onVis = () => { if (running && document.visibilityState === 'visible') keepAwake(); };
+    document.addEventListener('visibilitychange', onVis);
+    await keepAwake();
+    const ps = manifest.products; let fails = 0, okN = 0;
+    for (let pass = 0; pass < 2; pass++) {
+      const done = doneSet(); let passFails = 0;
+      if (pass) { if (ps.every(p => done.has(String(p.pid)))) break; log('Retrying the products that failed…'); await new Promise(z => setTimeout(z, 5000)); }
+      for (let i = 0; i < ps.length; i++) {
+        const p = ps[i];
+        if (done.has(String(p.pid))) continue;
+        setGauge(doneSet().size, ps.length, 'Product ' + (i + 1) + ' of ' + ps.length);
+        $('s2').textContent = 'Uploading ' + p.h + ' (' + p.images.length + ' photos)…'; $('s2').className = 'state';
+        try {
+          const r = await doProduct(p);
+          markDone(p.pid); okN++;
+          log((r === 'ok' ? 'Updated ' : r === 'already' ? 'Already done ' : 'Not found ') + p.h);
+        } catch (e) {
+          fails++; passFails++; log('Failed ' + p.h + ': ' + explain(e));
+          if (okN === 0 && fails >= 2) { $('s2').textContent = 'Stopped: the first uploads failed. ' + explain(e); $('s2').className = 'state bad'; running = false; $('run').disabled = false; document.removeEventListener('visibilitychange', onVis); try { lock && lock.release(); } catch (x) {} return; }
+        }
+      }
+      if (!passFails) break;
+    }
+    document.removeEventListener('visibilitychange', onVis);
+    try { lock && lock.release(); } catch (e) {}
+    const total = doneSet().size;
+    setGauge(total, ps.length, total >= ps.length ? 'All done' : 'Finished with ' + (ps.length - total) + ' left');
+    $('s2').textContent = total >= ps.length ? 'All ' + ps.length + ' products now show the cleaned photos. You can close this page.' : (ps.length - total) + ' products still need a retry. Tap Upload again.';
+    $('s2').className = 'state ' + (total >= ps.length ? 'ok' : 'bad');
+    running = false; $('run').disabled = false;
+  });
+  $('connect').addEventListener('click', async () => {
+    $('connect').disabled = true; $('s1').textContent = 'Connecting…';
+    const m = await ready;
+    if (!m) { $('s1').textContent = 'Open this page in the Claude app or on claude.ai to connect.'; $('connect').disabled = false; return; }
+    try {
+      const r = await m.callTool('Shopify', 'graphql_query', { query: '{ shop { name myshopifyDomain } }' });
+      const d = parse(r); const shop = d && d.data && d.data.shop;
+      log('Read access OK' + (shop ? ': ' + shop.myshopifyDomain : ''));
+      const w = await m.callTool('Shopify', 'graphql_mutation', { query: 'mutation t($i:[StagedUploadInput!]!){stagedUploadsCreate(input:$i){stagedTargets{resourceUrl} userErrors{message}}}', variables: { i: [{ resource: 'IMAGE', filename: 'connect-check.jpg', mimeType: 'image/jpeg', httpMethod: 'PUT' }] } });
+      const dw = parse(w);
+      const ok = dw && dw.data && dw.data.stagedUploadsCreate && dw.data.stagedUploadsCreate.stagedTargets;
+      log(ok ? 'Upload access OK' : 'Upload check returned no target');
+      $('s1').textContent = ok ? 'Connected' + (shop ? ' to ' + shop.name + ' (' + shop.myshopifyDomain + ')' : '') + '. You can close this page now.' : 'Connected for reading, but the upload check failed.';
+      $('s1').className = 'state ' + (ok ? 'ok' : 'bad');
+      setGauge(0, 1, ok ? 'Connected' : 'Check failed');
+      try { localStorage.setItem('rl-connected', String(Date.now())); } catch (e) {}
+    } catch (e) {
+      $('s1').textContent = explain(e); $('s1').className = 'state bad'; log('Connect failed: ' + explain(e));
+    }
+    $('connect').disabled = false;
+  });
+  setGauge(0, 1, 'Not started');
+}
+</script>
+</body>
+</html>
