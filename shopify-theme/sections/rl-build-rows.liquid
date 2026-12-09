@@ -1,5 +1,6 @@
 {{ 'rl-base.css' | asset_url | stylesheet_tag }}
-<section class="rl-build" style="--rl-accent: {{ section.settings.accent }};">
+{%- assign cat_menu = section.settings.menu -%}
+<section class="rl-build{% if cat_menu != blank %} rl-build--tiles{% endif %}" style="--rl-accent: {{ section.settings.accent }};">
   <div class="rl-wrap rl-build__inner">
     <div class="rl-build__head">
       <h2 class="rl-h2">{{ section.settings.heading }}</h2>
@@ -7,17 +8,64 @@
         <p class="rl-build__text">{{ section.settings.text }}</p>
       {%- endif -%}
     </div>
-    <ul class="rl-build__list" role="list">
-      {%- for block in section.blocks -%}
-        <li {{ block.shopify_attributes }}>
-          <a class="rl-build__row rl-link" href="{{ block.settings.link | default: routes.all_products_collection_url }}">
-            <span class="rl-build__title">{{ block.settings.title }}</span>
-            <span class="rl-build__note">{{ block.settings.note }}</span>
-            <svg class="rl-build__arrow" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    {%- if cat_menu != blank -%}
+      <div class="rl-cats">
+        {%- for group in cat_menu.links -%}
+          {%- assign group_count = group.object.products_count -%}
+          <div class="rl-cats__group">
+            <div class="rl-cats__bar">
+              <h3 class="rl-cats__group-title">{{ group.title }}</h3>
+              <a class="rl-cats__all" href="{{ group.url }}">
+                {%- if group_count > 0 -%}All {{ group_count }} parts{%- else -%}See all{%- endif -%}
+              </a>
+            </div>
+            {%- if group.links.size > 0 -%}
+              <ul class="rl-cats__grid" role="list">
+                {%- for cat in group.links -%}
+                  {%- assign cat_obj = cat.object -%}
+                  <li>
+                    <a class="rl-tile" href="{{ cat.url }}">
+                      <span class="rl-tile__media">
+                        {%- if cat_obj.featured_image -%}
+                          {{- cat_obj.featured_image | image_url: width: 640 | image_tag: loading: 'lazy', widths: '240, 360, 480, 640', sizes: '(min-width: 990px) 20vw, 46vw', alt: '' -}}
+                        {%- endif -%}
+                      </span>
+                      <span class="rl-tile__body">
+                        <span class="rl-tile__title">{{ cat.title }}</span>
+                        {%- if cat_obj.products_count > 0 -%}
+                          <span class="rl-tile__count">{{ cat_obj.products_count }} {% if cat_obj.products_count == 1 %}part{% else %}parts{% endif %}</span>
+                        {%- endif -%}
+                      </span>
+                    </a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+        {%- for block in section.blocks -%}
+          <a class="rl-cats__cta" href="{{ block.settings.link | default: routes.all_products_collection_url }}" {{ block.shopify_attributes }}>
+            <span class="rl-cats__cta-title">{{ block.settings.title }}</span>
+            {%- if block.settings.note != blank -%}
+              <span class="rl-cats__cta-note">{{ block.settings.note }}</span>
+            {%- endif -%}
+            <svg class="rl-cats__cta-arrow" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-        </li>
-      {%- endfor -%}
-    </ul>
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <ul class="rl-build__list" role="list">
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}>
+            <a class="rl-build__row rl-link" href="{{ block.settings.link | default: routes.all_products_collection_url }}">
+              <span class="rl-build__title">{{ block.settings.title }}</span>
+              <span class="rl-build__note">{{ block.settings.note }}</span>
+              <svg class="rl-build__arrow" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
   </div>
 </section>
 
@@ -27,8 +75,9 @@
   "name": "Category rows",
   "tag": "div",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "What are you building?" },
-    { "type": "textarea", "id": "text", "label": "Text", "default": "Pick the job. Every part lists the exact bikes and cars it fits." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What are you looking for?" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Pick a category. Every part lists the cars it fits." },
+    { "type": "link_list", "id": "menu", "label": "Category menu", "info": "Each top-level item becomes a group and its sub-items become tiles. Leave empty to show the rows below as a list." },
     { "type": "color", "id": "accent", "label": "Accent colour", "default": "#C8102E" }
   ],
   "blocks": [

@@ -29,3 +29,12 @@
 | .order = ["rl_hero","rl_ride","rl_build","product_list_bodykits","product_list_fa6P9H","rl_fitted"]
 # Also: sections/footer-group.json newsletter copy changed to
 # "New parts for VW, Skoda, Maruti, Honda and more. No spam."
+
+# Second pass (applied after the above):
+#   .sections.rl_build.settings.heading = "What are you looking for?"
+#   | .sections.rl_build.settings.text = "Pick a category. Every part lists the cars it fits, and we check yours before it ships."
+#   | .sections.rl_build.settings.menu = "shop-by-category"      # Navigation menu: Exterior, Lighting, Interior, Performance
+#   | .sections.rl_build.blocks = {c9: .sections.rl_build.blocks.c9} | .sections.rl_build.block_order = ["c9"]
+#   | del(.sections.product_list_fa6P9H)                          # Fresh off the bench removed
+#   | .order = ["rl_hero","rl_ride","rl_build","product_list_bodykits","rl_fitted"]
+# sections/rl-build-rows.liquid now renders the menu as grouped photo tiles (3 per row, 2 on phones).
