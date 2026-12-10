@@ -1,0 +1,295 @@
+[
+  {
+    "handle": "frontpage",
+    "title": "Home page",
+    "description_html": "",
+    "sort_order": "MOST_RELEVANT",
+    "source": "Untitled Source",
+    "manual_products": [
+      "ngk-laser-iridium-spark-plugs-hyundai-1-0-tgdi"
+    ]
+  },
+  {
+    "handle": "spark-plugs",
+    "title": "Spark plugs",
+    "description_html": "<p>Iridium spark plugs from NGK, Denso and APR. Not sure which plug or heat range suits your engine? Ask us before you order.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Spark plugs by product type"
+  },
+  {
+    "handle": "downpipes",
+    "title": "Downpipes",
+    "description_html": "<p>Catted stainless steel downpipes for turbo petrol cars. Tell us your model, year and engine and we will check the fit before it ships.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Downpipes by product type"
+  },
+  {
+    "handle": "volkswagen",
+    "title": "Volkswagen",
+    "description_html": "<p>Parts for Polo, Virtus, Taigun, GTI and other Volkswagen TSI and TDI engines.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Tagged make-volkswagen"
+  },
+  {
+    "handle": "skoda",
+    "title": "Skoda",
+    "description_html": "<p>Parts for Octavia, Laura, Slavia, Kushaq and other Skoda TSI engines.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Tagged make-skoda"
+  },
+  {
+    "handle": "hyundai",
+    "title": "Hyundai",
+    "description_html": "<p>Parts for the i20 N Line, Venue and other Hyundai 1.0 turbo GDi engines.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Tagged make-hyundai"
+  },
+  {
+    "handle": "fresh-off-the-bench",
+    "title": "Fresh off the bench",
+    "description_html": "<p>Picks for the cars our customers drive most: Volkswagen, Skoda and Hyundai.</p>",
+    "sort_order": "MANUAL",
+    "source": "Picked by hand",
+    "manual_products": [
+      "ngk-laser-iridium-spark-plugs-hyundai-1-0-tgdi",
+      "ngk-laser-iridium-spark-plugs-for-polo",
+      "ngk-laser-iridium-spark-plugs-for-1-0-tsi",
+      "vw-virtus-1-0-tsi-stainless-steel-downpipe",
+      "skoda-octavia-vrs-245-2-0-tsi-stainless-steel-downpipe",
+      "hyundai-i20-n-line-stainless-steel-downpipe",
+      "vw-skoda-1-0-tsi-stainless-steel-downpipe",
+      "vw-polo-1-2-tsi-stainless-steel-downpipe"
+    ]
+  },
+  {
+    "handle": "body-kits",
+    "title": "Body kits",
+    "description_html": "<p>Full body kits and conversion kits: bumpers, skirts and diffusers that change the whole look. Usually unpainted, so plan for paint and professional fitting.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Type: Body kits"
+  },
+  {
+    "handle": "bumpers-and-diffusers",
+    "title": "Bumpers and diffusers",
+    "description_html": "<p>Front lips, splitters, sports bumpers and rear diffusers.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Type: Bumpers and diffusers"
+  },
+  {
+    "handle": "side-skirts",
+    "title": "Side skirts",
+    "description_html": "<p>Side skirts and skirting kits.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Type: Side skirts"
+  },
+  {
+    "handle": "spoilers",
+    "title": "Spoilers",
+    "description_html": "<p>Roof and boot-lip spoilers, plus spoiler extenders.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Type: Spoilers"
+  },
+  {
+    "handle": "grilles",
+    "title": "Grilles",
+    "description_html": "<p>Front grilles and fog lamp grilles.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Type: Grilles"
+  },
+  {
+    "handle": "bonnets",
+    "title": "Bonnets",
+    "description_html": "<p>Carbon fibre bonnets and vented hoods.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Type: Bonnets"
+  },
+  {
+    "handle": "eyelids",
+    "title": "Eyelids",
+    "description_html": "<p>Headlight eyelids and eyebrows in body colours and carbon.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Type: Eyelids"
+  },
+  {
+    "handle": "badges-and-logos",
+    "title": "Badges and logos",
+    "description_html": "<p>Gloss black and carbon logo covers, and illuminated logos.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Type: Badges and logos"
+  },
+  {
+    "handle": "exterior-trim",
+    "title": "Exterior trim",
+    "description_html": "<p>Window louvers, mirror covers, quarter-glass covers, antennas, mud flaps and valve caps.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Type: Exterior trim"
+  },
+  {
+    "handle": "headlights",
+    "title": "Headlights",
+    "description_html": "<p>Aftermarket LED and projector headlights.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Type: Headlights"
+  },
+  {
+    "handle": "tail-lights",
+    "title": "Tail lights",
+    "description_html": "<p>LED and smoked tail lights.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Type: Tail lights"
+  },
+  {
+    "handle": "fog-lamps-and-led",
+    "title": "Fog lamps and LED",
+    "description_html": "<p>Fog lamps, fog lamp conversion kits and LED lighting.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Type: Fog lamps and LED"
+  },
+  {
+    "handle": "gear-knobs",
+    "title": "Gear knobs",
+    "description_html": "<p>DSG and automatic gear knobs in aluminium, leather, Alcantara and carbon.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Type: Gear knobs"
+  },
+  {
+    "handle": "steering",
+    "title": "Steering",
+    "description_html": "<p>Carbon steering wheels, steering trims, badges and centre covers.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Type: Steering"
+  },
+  {
+    "handle": "paddle-shifters",
+    "title": "Paddle shifters",
+    "description_html": "<p>Carbon and forged-carbon paddle shifter extenders.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Type: Paddle shifters"
+  },
+  {
+    "handle": "interior",
+    "title": "Interior",
+    "description_html": "<p>Pedals, armrests, key covers and switches.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Type: Interior"
+  },
+  {
+    "handle": "exhaust",
+    "title": "Exhaust",
+    "description_html": "<p>End cans and valvetronic exhaust parts.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Type: Exhaust"
+  },
+  {
+    "handle": "air-filters",
+    "title": "Air filters",
+    "description_html": "<p>BMC performance and replacement air filters.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Type: Air filters"
+  },
+  {
+    "handle": "brakes",
+    "title": "Brakes",
+    "description_html": "<p>Brembo brake pads, discs and rotors.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Type: Brakes"
+  },
+  {
+    "handle": "suspension",
+    "title": "Suspension",
+    "description_html": "<p>Lowering springs and performance shock absorbers.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Type: Suspension"
+  },
+  {
+    "handle": "maruti-suzuki",
+    "title": "Maruti Suzuki",
+    "description_html": "<p>Parts for the Swift, Ertiga, Jimny and other Maruti Suzuki cars.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Tagged make-maruti-suzuki"
+  },
+  {
+    "handle": "honda",
+    "title": "Honda",
+    "description_html": "<p>Parts for the Civic, Jazz, City and other Honda cars.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Tagged make-honda"
+  },
+  {
+    "handle": "toyota",
+    "title": "Toyota",
+    "description_html": "<p>Parts for the Fortuner, Innova Crysta, Innova Hycross and Hilux.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Tagged make-toyota"
+  },
+  {
+    "handle": "bmw",
+    "title": "BMW",
+    "description_html": "<p>Parts for the BMW 3 Series and 5 Series, including conversion body kits.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Tagged make-bmw"
+  },
+  {
+    "handle": "mercedes-benz",
+    "title": "Mercedes-Benz",
+    "description_html": "<p>Body kits and conversions for Mercedes-Benz.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Tagged make-mercedes-benz"
+  },
+  {
+    "handle": "audi",
+    "title": "Audi",
+    "description_html": "<p>Parts for Audi.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Tagged make-audi"
+  },
+  {
+    "handle": "mahindra",
+    "title": "Mahindra",
+    "description_html": "<p>Parts for the Thar and other Mahindra cars.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Tagged make-mahindra"
+  },
+  {
+    "handle": "land-rover",
+    "title": "Land Rover",
+    "description_html": "<p>Parts for the Defender.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Tagged make-land-rover"
+  },
+  {
+    "handle": "universal-fit",
+    "title": "Universal fit",
+    "description_html": "<p>Parts that fit many cars: filters, antennas, lighting, pedals and more. Ask us if you're not sure.</p>",
+    "sort_order": "ALPHA_ASC",
+    "source": "Tagged make-universal"
+  },
+  {
+    "handle": "exterior-parts",
+    "title": "Exterior",
+    "description_html": "<p>Everything for the outside of your car: body kits, bumpers, diffusers, side skirts, spoilers, grilles, bonnets, eyelids, badges and trim.</p>",
+    "sort_order": "BEST_SELLING",
+    "source": "Exterior types"
+  },
+  {
+    "handle": "lighting",
+    "title": "Lighting",
+    "description_html": "<p>Aftermarket headlights, LED tail lights, fog lamps and LED accessories.</p>",
+    "sort_order": "BEST_SELLING",
+    "source": "Lighting types"
+  },
+  {
+    "handle": "interior-upgrades",
+    "title": "Interior upgrades",
+    "description_html": "<p>Gear knobs, carbon steering wheels and trims, paddle shifter extenders, pedals, armrests and key covers.</p>",
+    "sort_order": "BEST_SELLING",
+    "source": "Interior types"
+  },
+  {
+    "handle": "performance",
+    "title": "Performance",
+    "description_html": "<p>Spark plugs, downpipes, exhausts, air filters, brakes and suspension.</p>",
+    "sort_order": "BEST_SELLING",
+    "source": "Performance types"
+  }
+]

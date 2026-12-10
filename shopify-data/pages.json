@@ -1,0 +1,14 @@
+[
+  {
+    "handle": "contact",
+    "title": "Contact",
+    "body_html": "",
+    "published": true
+  },
+  {
+    "handle": "fit-check",
+    "title": "Fit check",
+    "body_html": "<p>Not sure a part fits? Tell us your car's make, model, year and engine (for example: VW Polo GT 2019, 1.0 TSI) and the part you're looking at. We'll check the fit and reply before you order.</p>",
+    "published": true
+  }
+]

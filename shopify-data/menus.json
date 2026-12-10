@@ -1,0 +1,545 @@
+[
+  {
+    "handle": "main-menu",
+    "title": "Main menu",
+    "items": [
+      {
+        "title": "Home",
+        "url": "/",
+        "type": "FRONTPAGE",
+        "items": []
+      },
+      {
+        "title": "Catalog",
+        "url": "/collections/all",
+        "type": "CATALOG",
+        "items": []
+      },
+      {
+        "title": "Contact",
+        "url": "/pages/contact",
+        "type": "PAGE",
+        "items": []
+      }
+    ]
+  },
+  {
+    "handle": "footer",
+    "title": "Footer menu",
+    "items": [
+      {
+        "title": "Search",
+        "url": "/search",
+        "type": "SEARCH",
+        "items": []
+      }
+    ]
+  },
+  {
+    "handle": "customer-account-main-menu",
+    "title": "Customer account main menu",
+    "items": [
+      {
+        "title": "Orders",
+        "url": "https://shopify.com/85922152705/account/orders",
+        "type": "CUSTOMER_ACCOUNT_PAGE",
+        "items": []
+      },
+      {
+        "title": "Profile",
+        "url": "https://shopify.com/85922152705/account/profile",
+        "type": "CUSTOMER_ACCOUNT_PAGE",
+        "items": []
+      }
+    ]
+  },
+  {
+    "handle": "red-line-main-menu",
+    "title": "Red Line main menu",
+    "items": [
+      {
+        "title": "Shop by car",
+        "url": "/collections/all",
+        "type": "CATALOG",
+        "items": [
+          {
+            "title": "Volkswagen",
+            "url": "/collections/volkswagen",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Skoda",
+            "url": "/collections/skoda",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Maruti Suzuki",
+            "url": "/collections/maruti-suzuki",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Honda",
+            "url": "/collections/honda",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Hyundai",
+            "url": "/collections/hyundai",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Toyota",
+            "url": "/collections/toyota",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "BMW",
+            "url": "/collections/bmw",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Mercedes-Benz",
+            "url": "/collections/mercedes-benz",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Audi",
+            "url": "/collections/audi",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Mahindra",
+            "url": "/collections/mahindra",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Land Rover",
+            "url": "/collections/land-rover",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Universal fit",
+            "url": "/collections/universal-fit",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "All parts",
+            "url": "/collections/all",
+            "type": "CATALOG",
+            "items": []
+          }
+        ]
+      },
+      {
+        "title": "Exterior",
+        "url": "/collections/exterior-parts",
+        "type": "COLLECTION",
+        "items": [
+          {
+            "title": "Body kits",
+            "url": "/collections/body-kits",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Bumpers and diffusers",
+            "url": "/collections/bumpers-and-diffusers",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Side skirts",
+            "url": "/collections/side-skirts",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Spoilers",
+            "url": "/collections/spoilers",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Grilles",
+            "url": "/collections/grilles",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Bonnets",
+            "url": "/collections/bonnets",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Eyelids",
+            "url": "/collections/eyelids",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Badges and logos",
+            "url": "/collections/badges-and-logos",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Exterior trim",
+            "url": "/collections/exterior-trim",
+            "type": "COLLECTION",
+            "items": []
+          }
+        ]
+      },
+      {
+        "title": "Lighting",
+        "url": "/collections/lighting",
+        "type": "COLLECTION",
+        "items": [
+          {
+            "title": "Headlights",
+            "url": "/collections/headlights",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Tail lights",
+            "url": "/collections/tail-lights",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Fog lamps and LED",
+            "url": "/collections/fog-lamps-and-led",
+            "type": "COLLECTION",
+            "items": []
+          }
+        ]
+      },
+      {
+        "title": "Interior",
+        "url": "/collections/interior-upgrades",
+        "type": "COLLECTION",
+        "items": [
+          {
+            "title": "Gear knobs",
+            "url": "/collections/gear-knobs",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Steering",
+            "url": "/collections/steering",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Paddle shifters",
+            "url": "/collections/paddle-shifters",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Pedals, armrests and more",
+            "url": "/collections/interior",
+            "type": "COLLECTION",
+            "items": []
+          }
+        ]
+      },
+      {
+        "title": "Performance",
+        "url": "/collections/performance",
+        "type": "COLLECTION",
+        "items": [
+          {
+            "title": "Spark plugs",
+            "url": "/collections/spark-plugs",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Downpipes",
+            "url": "/collections/downpipes",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Exhaust",
+            "url": "/collections/exhaust",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Air filters",
+            "url": "/collections/air-filters",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Brakes",
+            "url": "/collections/brakes",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Suspension",
+            "url": "/collections/suspension",
+            "type": "COLLECTION",
+            "items": []
+          }
+        ]
+      },
+      {
+        "title": "Fit check",
+        "url": "/pages/fit-check",
+        "type": "PAGE",
+        "items": []
+      },
+      {
+        "title": "Contact",
+        "url": "/pages/contact",
+        "type": "PAGE",
+        "items": []
+      }
+    ]
+  },
+  {
+    "handle": "red-line-footer",
+    "title": "Red Line footer",
+    "items": [
+      {
+        "title": "Body kits",
+        "url": "/collections/body-kits",
+        "type": "COLLECTION",
+        "items": []
+      },
+      {
+        "title": "Spoilers",
+        "url": "/collections/spoilers",
+        "type": "COLLECTION",
+        "items": []
+      },
+      {
+        "title": "Headlights",
+        "url": "/collections/headlights",
+        "type": "COLLECTION",
+        "items": []
+      },
+      {
+        "title": "Gear knobs",
+        "url": "/collections/gear-knobs",
+        "type": "COLLECTION",
+        "items": []
+      },
+      {
+        "title": "Spark plugs",
+        "url": "/collections/spark-plugs",
+        "type": "COLLECTION",
+        "items": []
+      },
+      {
+        "title": "Brakes",
+        "url": "/collections/brakes",
+        "type": "COLLECTION",
+        "items": []
+      },
+      {
+        "title": "Fit check",
+        "url": "/pages/fit-check",
+        "type": "PAGE",
+        "items": []
+      },
+      {
+        "title": "Contact",
+        "url": "/pages/contact",
+        "type": "PAGE",
+        "items": []
+      },
+      {
+        "title": "Search",
+        "url": "/search",
+        "type": "SEARCH",
+        "items": []
+      }
+    ]
+  },
+  {
+    "handle": "shop-by-category",
+    "title": "Shop by category",
+    "items": [
+      {
+        "title": "Exterior",
+        "url": "/collections/exterior-parts",
+        "type": "COLLECTION",
+        "items": [
+          {
+            "title": "Body kits",
+            "url": "/collections/body-kits",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Bumpers and diffusers",
+            "url": "/collections/bumpers-and-diffusers",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Side skirts",
+            "url": "/collections/side-skirts",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Spoilers",
+            "url": "/collections/spoilers",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Grilles",
+            "url": "/collections/grilles",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Bonnets",
+            "url": "/collections/bonnets",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Eyelids",
+            "url": "/collections/eyelids",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Badges and logos",
+            "url": "/collections/badges-and-logos",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Exterior trim",
+            "url": "/collections/exterior-trim",
+            "type": "COLLECTION",
+            "items": []
+          }
+        ]
+      },
+      {
+        "title": "Lighting",
+        "url": "/collections/lighting",
+        "type": "COLLECTION",
+        "items": [
+          {
+            "title": "Headlights",
+            "url": "/collections/headlights",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Tail lights",
+            "url": "/collections/tail-lights",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Fog lamps and LED",
+            "url": "/collections/fog-lamps-and-led",
+            "type": "COLLECTION",
+            "items": []
+          }
+        ]
+      },
+      {
+        "title": "Interior",
+        "url": "/collections/interior-upgrades",
+        "type": "COLLECTION",
+        "items": [
+          {
+            "title": "Gear knobs",
+            "url": "/collections/gear-knobs",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Steering",
+            "url": "/collections/steering",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Paddle shifters",
+            "url": "/collections/paddle-shifters",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Pedals, armrests and more",
+            "url": "/collections/interior",
+            "type": "COLLECTION",
+            "items": []
+          }
+        ]
+      },
+      {
+        "title": "Performance",
+        "url": "/collections/performance",
+        "type": "COLLECTION",
+        "items": [
+          {
+            "title": "Spark plugs",
+            "url": "/collections/spark-plugs",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Downpipes",
+            "url": "/collections/downpipes",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Exhaust",
+            "url": "/collections/exhaust",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Air filters",
+            "url": "/collections/air-filters",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Brakes",
+            "url": "/collections/brakes",
+            "type": "COLLECTION",
+            "items": []
+          },
+          {
+            "title": "Suspension",
+            "url": "/collections/suspension",
+            "type": "COLLECTION",
+            "items": []
+          }
+        ]
+      }
+    ]
+  }
+]

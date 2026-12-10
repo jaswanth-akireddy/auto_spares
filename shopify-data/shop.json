@@ -1,0 +1,25 @@
+{
+  "name": "My Store",
+  "email": "redlineautomotives01@gmail.com",
+  "contact_email": "redlineautomotives01@gmail.com",
+  "currency": "INR",
+  "myshopify_domain": "cweg3e-4r.myshopify.com",
+  "primary_domain": "https://redlineautomotives.myshopify.com",
+  "address": {
+    "city": "Hyderabad",
+    "province": "Telangana",
+    "country": "India"
+  },
+  "policies": [
+    {
+      "type": "PRIVACY_POLICY",
+      "title": "Privacy policy",
+      "note": "Shopify's generated default privacy policy, last updated 9 December 2026, contact redlineautomotives01@gmail.com. Regenerate it in Settings > Policies."
+    }
+  ],
+  "theme": {
+    "name": "Horizon",
+    "id": "gid://shopify/OnlineStoreTheme/167162872065",
+    "role": "MAIN"
+  }
+}
